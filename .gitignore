@@ -1,0 +1,13 @@
+# 文档仓库不收录编译产物和本地缓存
+**/build/
+**/__pycache__/
+*.pyc
+*.bin
+*.elf
+*.map
+*.log
+node_modules/
+.env
+.env.*
+.DS_Store
+Thumbs.db
