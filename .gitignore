@@ -11,3 +11,8 @@ node_modules/
 .env.*
 .DS_Store
 Thumbs.db
+# ESP-IDF 本地配置里可能有 WiFi 密码，不提交
+sdkconfig
+sdkconfig.old
+**/managed_components/
+**/dependencies.lock

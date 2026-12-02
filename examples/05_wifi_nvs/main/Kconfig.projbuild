@@ -1,0 +1,20 @@
+menu "例程 05 WiFi 设置"
+
+    config DEMO_WIFI_SSID
+        string "热点名 (SSID)"
+        default ""
+        help
+            要连接的 2.4GHz WiFi 名称。ESP32-S3 不支持 5GHz。
+
+    config DEMO_WIFI_PASSWORD
+        string "WiFi 密码"
+        default ""
+        help
+            只保存在本地 sdkconfig 中，不要提交到 Git。
+
+    config DEMO_WIFI_MAX_RETRY
+        int "最多重试次数"
+        default 5
+        range 1 50
+
+endmenu

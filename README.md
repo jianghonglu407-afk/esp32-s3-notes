@@ -13,6 +13,22 @@
 | 用 STM32F103 新建 HAL 工程 | 先看第 01 章，再看 [03 STM32 HAL 与 CubeMX](docs/03-stm32-hal.md) |
 | 已有 Keil 标准库工程，想用 VS Code 写代码 | [04 Keil Assistant 使用方法](docs/04-keil.md) |
 | 遇到弹窗、编译报错，或准备清理软件 | [05 常见问题与清理](docs/05-troubleshooting.md) |
+| 环境装好了，想让 ESP32-S3 真正动起来 | 按下面的“ESP32-S3 基础篇”顺序做 |
+
+## ESP32-S3 基础篇：从烧录到联网
+
+每章一个能独立编译的小例程，放在 [`examples/`](examples) 目录，一次只学一个外设。
+
+| 章节 | 学什么 | 例程 | 需要的硬件 |
+|---|---|---|---|
+| [06 烧录与串口监视](docs/06-flash-monitor.md) | 认串口、烧录、看日志、只烧应用 | 官方 `hello_world` | 开发板 + 数据线 |
+| [07 GPIO](docs/07-gpio.md) | 输入输出、上拉、按键消抖 | [01_gpio_button_led](examples/01_gpio_button_led) | LED + 330Ω 电阻 |
+| [08 PWM 舵机](docs/08-pwm-servo.md) | LEDC、脉宽与角度、舵机供电 | [02_servo_pwm](examples/02_servo_pwm) | SG90 + 外部 5V 电源 |
+| [09 I2C OLED](docs/09-i2c-oled.md) | 总线扫描、SSD1306 显存、自己画字 | [03_oled_i2c](examples/03_oled_i2c) | 0.96 寸 I2C OLED |
+| [10 I2S 音频](docs/10-i2s-audio.md) | 数字麦克风、功放、共用时钟双工 | [04_i2s_audio](examples/04_i2s_audio) | INMP441 类麦克风 + MAX98357 类功放 |
+| [11 WiFi 与 NVS](docs/11-wifi-nvs.md) | 连热点、事件驱动、掉电保存 | [05_wifi_nvs](examples/05_wifi_nvs) | 只要开发板 |
+
+供电和接地问题单独整理在[常见问题：硬件上电与供电](docs/05-troubleshooting.md#硬件上电与供电)，接外设前建议先看一遍。
 
 已经能正常编译的项目，可以直接复用现有环境，不必为了跟教程再装一次。
 
@@ -50,7 +66,10 @@ Python 学习使用单独的 Python Profile 和项目解释器。ESP-IDF 自带�
 | Python、STM32、ESP32 三种 Profile | 已建立，已检查插件硬性依赖 |
 | CubeMX 6.18.1、F103 HAL/CMake 工程 | 已生成；卸载独立 CubeIDE 后再次完整编译通过 |
 | Keil Assistant | 已核对插件功能与本机 Keil 文件，尚未用插件实测编译、烧录 |
-| ESP32、STM32 板端烧录和运行 | 本次没有实测；电脑端编译通过不代表开发板已运行 |
+| ESP32-S3 烧录、串口监视、只烧应用分区 | 作者的 ESP32-S3 N16R8 开发板上反复实测 |
+| 基础篇的引脚、接线、参数和踩坑经验 | 来自作者自己的 ESP32-S3 项目，OLED、舵机、麦克风/功放、WiFi 都在实物上跑通过 |
+| 基础篇 `examples/` 里的独立例程 | 为教程重新写的精简代码，ESP-IDF v6.1 编译通过，**尚未逐个单独上板运行** |
+| STM32 板端烧录和运行 | 本教程没有实测 |
 | STM32MP157 | 普通 CubeMX 支持 MP1；Linux/A7 与 M4 开发需要另外配置，不直接套用 F103 步骤 |
 
 说明：本机环境已有过安装，部分步骤依据官方向导整理，**没有在全新系统上把所有图形操作重新执行一遍**。各章会标明实测范围。
@@ -62,6 +81,10 @@ Python 学习使用单独的 Python Profile 和项目解释器。ESP-IDF 自带�
 3. 路径都是示例。没有 D 盘时可换成其他可写目录，尽量使用简短英文路径。
 4. 遇到问题先看最后几行日志，不要看到一个红色图标就把整套软件删掉重装。
 
-文档只包含说明和截图，不包含 SDK、编译器、虚拟环境、账号凭据或开发板固件。
+文档只包含说明、截图和例程源码，不包含 SDK、编译器、虚拟环境、账号凭据或开发板固件。
+
+## 许可
+
+本仓库以 [MIT 许可证](LICENSE) 开源：可以自由使用、修改、转载，保留版权声明即可。
 
 需要把教程保存到自己的笔记或 GitHub，可看：[保存与分享教程](发布与云笔记选择.md)。
